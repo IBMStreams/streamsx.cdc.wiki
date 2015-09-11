@@ -24,24 +24,16 @@ Once the toolkit has been built do the following:
 * If you have replaced existing class files you must stop all subscriptions targeting the CDC instance in question and restart the instance  
 
 ## Configuration
-The behaviour of the CDC user exit is determined by the settings in CDCStreams.properties files. You can create multiple properties
-files and refer to them as a parameter in the subscription-level user exit. For the tightest integration between CDC and Streams, we
-recommend to set the outputType property to "cdcsource"; this causes the user exit to try to connect to the CDCSource Streams
-operator.
+The behaviour of the CDC user exit is determined by the settings in CDCStreams.properties files. You can create multiple properties files and refer to them as a parameter in the subscription-level user exit. For the tightest integration between CDC and Streams, we recommend to set the outputType property to "cdcsource"; this causes the user exit to try to connect to the CDCSource Streams operator.
 
 ## Getting started
 
 ### Mapping tables
-First you must create a subscription referencing the source datastore and the target datastore. The target datastore must reference
-the CDC installation in which the CDCStreams user exit has been placed.
-Once the subscription has been created, right-click it and select "User Exit". Subsequently specify CDCStreams as the user exit
-name and optionally specify the name of the properties file that this subscription will use. If no parameter is specified,
-the default properties file CDCStreams.properties is assumed.
+First you must create a subscription referencing the source datastore and the target datastore. The target datastore must reference the CDC installation in which the CDCStreams user exit has been placed.
+Once the subscription has been created, right-click it and select "User Exit". Subsequently specify CDCStreams as the user exit name and optionally specify the name of the properties file that this subscription will use. If no parameter is specified, the default properties file CDCStreams.properties is assumed.
 
-Map a table from source to target. Effectively, you do not need to have a target table for each source table; you can create
-a "dummy" target table which will be used as the destination for each of the source tables; inserts, updates and deletes will
-be disabled by the user exit.
+Map a table from source to target. Effectively, you do not need to have a target table for each source table; you can create a "dummy" target table which will be used as the destination for each of the source tables; inserts, updates and deletes will be disabled by the user exit.
 
-When the table has been successfully mapped, specify "CDCStreams" as the user exit for the "before insert", "before update" and
-"before delete" actions.
+When the table has been successfully mapped, specify "CDCStreams" as the user exit for the "before insert", "before update" and "before delete" actions.
 
+![](https://github.com/IBMStreams/streamsx.cdc/blob/master/com.ibm.streamsx.cdc/icons/CDCParse_32x32.png)
